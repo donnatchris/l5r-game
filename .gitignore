@@ -1,0 +1,78 @@
+# Dependencies
+node_modules/
+
+# pnpm
+.pnpm-store/
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+
+# Turborepo
+.turbo/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+.vitest/
+.nyc_output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Local databases / SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# Prisma local dev DB
+prisma/dev.db
+prisma/dev.db-journal
+
+# Docker local overrides
+docker-compose.override.yml
+
+# Certificates / secrets
+*.pem
+*.key
+*.crt
+
+# Misc
+.cache/
+.eslintcache
