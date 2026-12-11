@@ -1,22 +1,37 @@
 import { createBrowserRouter } from "react-router-dom";
 import AppLayout from "./layouts/app-layout";
-import Test from "./pages/test";
+import AuthLayout from "./layouts/auth-layout";
+import RequireSession from "./layouts/require-session";
+import { loadAuthSettings } from "./lib/auth-client";
+import AuthPage from "./pages/auth";
+import Home from "./pages/home";
 import GamePage from "./pages/game";
-
 
 export const router = createBrowserRouter([
 	{
-		path: "/",
 		element: <AppLayout />,
 		children: [
+			{ path: "/", element: <Home /> },
 			{
-				path: "/",
-				element: <Test />
+				id: "auth",
+				element: <AuthLayout />,
+				loader: loadAuthSettings,
+				hydrateFallbackElement: (
+					<p role="status" className="p-6">
+						Loading…
+					</p>
+				),
+				children: [
+					{ path: "/sign-in", element: <AuthPage mode="signIn" /> },
+					{ path: "/sign-up", element: <AuthPage mode="signUp" /> },
+					{ path: "/forgot-password", element: <AuthPage mode="forgot" /> },
+					{ path: "/reset-password", element: <AuthPage mode="reset" /> },
+				],
 			},
 			{
-				path: "/game/:gameId",
-				element: <GamePage />
-			}
-		]
-	}
+				element: <RequireSession />,
+				children: [{ path: "/game/:gameId", element: <GamePage /> }],
+			},
+		],
+	},
 ]);

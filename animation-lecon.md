@@ -1,0 +1,25 @@
+# Créer un accueil animé avec React et CSS
+
+L’accueil de *Test of the Jade Champion* est composé d’un décor fixe, de trois images de bambous qui bougent au vent et d’un titre qui apparaît au chargement.
+
+## 1. Préparer les images
+
+J’ai créé avec ImageGen un panorama de bambouseraie au clair de lune et trois groupes de bambous sur fond transparent. J’ai converti les images en WebP et recadré le panorama pour le mobile. Chaque groupe de bambous est une image séparée, ce qui permet de l’animer indépendamment du décor. [Images du décor](apps/web/public/bamboo-grove/)
+
+## 2. Superposer le décor et le texte
+
+Dans React, j’ai placé le panorama et les bambous dans `.jade-scene`, derrière le texte et les boutons. Un élément `<picture>` choisit le panorama mobile jusqu’à 700 px. Un dégradé sombre passe devant les images pour garder le texte lisible. J’ai aussi ajouté la balise `viewport` pour que le navigateur mobile utilise la largeur réelle de l’écran. [Composant React](apps/web/src/pages/home.tsx#L29) · [Page HTML](apps/web/index.html#L6)
+
+## 3. Faire onduler les bambous
+
+Dans le CSS, `transform-origin: 50% 98%` place le pivot près du pied des tiges. Les `@keyframes` décrivent les positions successives. `rotate()` fait pencher l’image et `skewX()` la déforme horizontalement. Les trois groupes ont des cycles de 10, 13 et 14 secondes. Leur délai négatif les fait démarrer à différents moments du cycle, comme si le vent avait déjà commencé à souffler. [Animation CSS](apps/web/src/pages/home.css#L50)
+
+## 4. Animer le titre et ajouter la pause
+
+Motion anime l’arrivée du titre et de son bloc. En 650 ms, le bloc remonte de 12 px et passe de 72 % à 100 % d’opacité. Le bouton **Pause animation** change l’état React `paused`, que CSS lit via `data-paused`. `animation-play-state: paused` fige les bambous à leur position actuelle. Quand le système demande de réduire les animations, le décor reste fixe et le titre s’affiche directement. [Entrée du titre](apps/web/src/pages/home.tsx#L89) · [Pause CSS](apps/web/src/pages/home.css#L102)
+
+## 5. Relier la page au jeu et vérifier le rendu
+
+J’ai associé `Home` à la route publique `/`. Le bouton **Open the demo board** ouvre `/game/demo`, qui demande une session. J’ai vérifié dans Chrome le cadrage à 390 et 1 440 px, la pause au clavier et le retour à la démo après connexion, avec des réponses d’authentification simulées. [Routeur](apps/web/src/router.tsx)
+
+**À essayer** — Passe `--wind-duration` de `10s` à `20s` dans `.jade-bamboo-right`. Seul le groupe de droite oscillera deux fois plus lentement.

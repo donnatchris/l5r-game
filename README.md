@@ -23,8 +23,8 @@ pnpm dev
 
 Cette commande lance les deux applications :
 
-- **Web** : `http://localhost:5173` par défaut, ou le port indiqué par Vite s’il est occupé.
-- **API** : `http://localhost:3001` par défaut. Pour changer le port : `PORT=3002 pnpm --filter api dev`. Le fichier `.env` n’est pas chargé explicitement par le code actuel.
+- **Web** : `http://localhost:5173` par défaut.
+- **API** : `http://localhost:3001` par défaut. Elle charge `apps/api/.env`. Si tu changes le port de l’API, règle aussi `API_PROXY_TARGET` au lancement de Vite.
 
 ## PostgreSQL en développement
 
@@ -41,15 +41,25 @@ Le service utilise l’[image officielle PostgreSQL 19](https://hub.docker.com/_
 - Si le port est occupé : `POSTGRES_PORT=5433 docker compose -f docker-compose.dev.yml up -d --wait postgres` (adapter aussi le port de l’URL).
 - Arrêter avec `docker compose -f docker-compose.dev.yml down` : les données sont conservées. `docker compose -f docker-compose.dev.yml down -v` supprime les données locales.
 
-La connexion de NestJS à cette base reste à implémenter.
+## Authentification
+
+Copie `apps/api/.env.example` vers `apps/api/.env` si ce fichier n’existe pas encore. Renseigne `DATABASE_URL` et `BETTER_AUTH_SECRET`. Tu peux générer le secret avec `openssl rand -base64 32`. Une fois PostgreSQL démarré, applique la migration avec `pnpm --filter api db:migrate`, puis lance `pnpm dev`.
+
+- **Google** — Renseigne `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET`. En local, déclare `http://localhost:5173/api/auth/callback/google` dans Google Cloud Console.
+- **Discord** — Renseigne `DISCORD_CLIENT_ID` et `DISCORD_CLIENT_SECRET`. En local, déclare `http://localhost:5173/api/auth/callback/discord` dans le portail Discord. Le compte Discord doit avoir une adresse e-mail.
+- **Resend** — Renseigne `RESEND_API_KEY` et `RESEND_FROM_EMAIL` avec une adresse d’expédition d’un domaine vérifié dans Resend. Le formulaire de mot de passe oublié devient disponible dès que les deux valeurs sont présentes.
+
+Les boutons Google et Discord apparaissent quand le fournisseur est configuré. Un compte existant conserve sa méthode de connexion si un autre fournisseur présente la même adresse e-mail.
+
+`BETTER_AUTH_URL` désigne l’origine publique qui sert `/api/auth` et détermine les URL de retour OAuth. En développement, Vite transmet `/api` à Nest. Si ton fichier `.env` utilise `http://localhost:3001`, déclare les URL de retour Google et Discord avec le port `3001` et garde `WEB_ORIGIN=http://localhost:5173`. En production, sers le frontend en HTTPS et fais suivre `/api` vers Nest sans modifier le chemin. Mets à jour les URL de retour dans Google et Discord avec l’origine publique.
 
 ## Comment fonctionnent les applications ?
 
 **NestJS** : `apps/api/src/main.ts` démarre le serveur et charge `AppModule`. Le module déclare les contrôleurs, qui reçoivent les requêtes HTTP, et les services, injectés dans les contrôleurs pour porter la logique métier. Actuellement, `GET /` appelle `AppController`, puis `AppService`, et renvoie `Hello World!`. En développement, Nest surveille les fichiers et redémarre le serveur après modification.
 
-**Vite + React** : `apps/web/src/main.tsx` monte l’application React dans la page HTML. `App.tsx` charge le routeur défini dans `src/router.tsx` : `/` affiche une page de test et `/game/:gameId` le plateau. Les pages partagent `AppLayout` ; les composants sont dans `src/components/`, avec Tailwind CSS et des composants shadcn/Base UI. L’alias `@/` pointe vers `src/`. Vite sert le frontend avec rechargement à chaud et produit les fichiers statiques dans `apps/web/dist/` au build.
+**Vite + React** : `apps/web/src/main.tsx` monte l’application React dans la page HTML. L’accueil `/` et les formulaires d’authentification sont publics. Dans `apps/web/src/router.tsx`, les routes placées sous `RequireSession`, comme `/game/:gameId`, exigent une session. Les pages partagent `AppLayout`. Les composants sont dans `src/components/`, avec Tailwind CSS et des composants shadcn/Base UI. L’alias `@/` pointe vers `src/`. Vite sert le frontend avec rechargement à chaud et produit les fichiers statiques dans `apps/web/dist/` au build.
 
-**État actuel** : le frontend ne fait pas encore d’appels à l’API ; aucun proxy Vite ni CORS côté Nest n’est configuré. `packages/game/cards/cards.type.ts` contient les types des cartes, mais `@l5r/game` n’est pas encore déclaré comme dépendance des applications. Son export pointe vers `src/index.ts`, absent actuellement ; le fichier `index.ts` à la racine du package est vide.
+`packages/game/cards/cards.type.ts` contient les types des cartes. `@l5r/game` n’est pas encore déclaré comme dépendance des applications. Son export pointe vers `src/index.ts`, absent actuellement. Le fichier `index.ts` à la racine du package est vide.
 
 ## Commandes utiles
 
