@@ -5,6 +5,33 @@ import { Link } from "react-router-dom";
 import { authClient } from "@/lib/auth-client";
 import "./home.css";
 
+function makeRainStreaks(count: number, minDuration: number, seed: number) {
+	return Array.from({ length: count }, (_, index) => {
+		const phase = ((index * 37 + seed) % 101) / 101;
+		const duration = minDuration + ((index * 7 + seed) % 13) * 0.035;
+		return {
+			left: `${((index + phase) / count) * 100}%`,
+			animationDuration: `${duration}s`,
+			animationDelay: `${-phase * duration}s`,
+		};
+	});
+}
+
+const rainStreaks = {
+	far: makeRainStreaks(34, 1.15, 23),
+	near: makeRainStreaks(24, 0.66, 59),
+};
+
+function Rain({ depth }: { depth: keyof typeof rainStreaks }) {
+	return (
+		<div className={`jade-rain jade-rain-${depth}`}>
+			{rainStreaks[depth].map((style) => (
+				<span className="jade-raindrop" key={style.left} style={style} />
+			))}
+		</div>
+	);
+}
+
 export default function Home() {
 	const { data } = authClient.useSession();
 	const reduceMotion = useReducedMotion();
@@ -38,6 +65,7 @@ export default function Home() {
 					alt=""
 					decoding="async"
 				/>
+				<Rain depth="far" />
 				<img
 					className="jade-bamboo jade-bamboo-right"
 					src="/bamboo-grove/right.webp"
@@ -45,6 +73,7 @@ export default function Home() {
 					decoding="async"
 				/>
 				<img className="jade-bamboo jade-bamboo-left" src="/bamboo-grove/left.webp" alt="" decoding="async" />
+				<Rain depth="near" />
 			</div>
 
 			<header className="jade-header jade-container">

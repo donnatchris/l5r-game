@@ -99,12 +99,60 @@
 	}
 }
 
+.jade-rain {
+	position: absolute;
+	inset: 0 -13svh 0 0;
+	display: none;
+	container-type: size;
+}
+
+.jade-raindrop {
+	position: absolute;
+	top: -4rem;
+	width: 1px;
+	height: 1.5rem;
+	background: linear-gradient(transparent, #cceada88 82%, #cceada14);
+}
+
+.jade-rain-near .jade-raindrop {
+	height: 2.5rem;
+	background: linear-gradient(transparent, #deefe4b3 85%, #deefe426);
+}
+
+.jade-rain .jade-raindrop:nth-child(3n) {
+	height: 1rem;
+	opacity: 0.65;
+}
+
+.jade-rain-near .jade-raindrop:nth-child(3n) {
+	height: 3.25rem;
+}
+
+@keyframes jade-rain-fall {
+	from {
+		transform: translate(0, 0) rotate(7deg);
+	}
+	to {
+		transform: translate(-13cqh, calc(100cqh + 4rem)) rotate(7deg);
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.jade-bamboo {
 		animation: jade-bamboo-sway var(--wind-duration) ease-in-out var(--wind-phase) infinite;
 	}
 
-	.jade-scene[data-paused="true"] .jade-bamboo {
+	.jade-rain {
+		display: block;
+	}
+
+	.jade-raindrop {
+		animation-name: jade-rain-fall;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+	}
+
+	.jade-scene[data-paused="true"] :is(.jade-bamboo, .jade-raindrop) {
 		animation-play-state: paused;
 	}
 }
@@ -309,6 +357,10 @@
 }
 
 @media (max-width: 700px) {
+	.jade-raindrop:nth-child(3n) {
+		display: none;
+	}
+
 	.jade-scene::after {
 		background: linear-gradient(
 			180deg,
