@@ -74,6 +74,7 @@ export default function Home() {
 				/>
 				<img className="jade-bamboo jade-bamboo-left" src="/bamboo-grove/left.webp" alt="" decoding="async" />
 				<Rain depth="near" />
+				<div className="jade-lightning" />
 			</div>
 
 			<header className="jade-header jade-container">

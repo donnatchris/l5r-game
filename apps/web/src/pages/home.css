@@ -137,6 +137,63 @@
 	}
 }
 
+.jade-lightning {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	background: radial-gradient(ellipse at 68% 17%, #b1d5ff78, #9fbfe135 31%, transparent 68%);
+	mix-blend-mode: screen;
+}
+
+.jade-lightning::before {
+	position: absolute;
+	top: -1%;
+	left: 65%;
+	width: clamp(2.5rem, 4vw, 4.5rem);
+	height: clamp(7rem, 24svh, 15rem);
+	background: linear-gradient(180deg, #cedffa25, #eff9ff 38%, #b5d8fac2 61%, #a9caf52a 91%);
+	clip-path: polygon(
+		25% 0%,
+		29% 0%,
+		51% 17%,
+		34% 30%,
+		64% 42%,
+		52% 56%,
+		89% 72%,
+		73% 80%,
+		90% 100%,
+		68% 81%,
+		80% 73%,
+		46% 57%,
+		55% 44%,
+		25% 31%,
+		43% 17%
+	);
+	content: "";
+}
+
+@keyframes jade-lightning-pulse {
+	0%,
+	8.5%,
+	11.5%,
+	39.5%,
+	42.5%,
+	76.5%,
+	79.5%,
+	100% {
+		opacity: 0;
+	}
+	9% {
+		opacity: 0.77;
+	}
+	40% {
+		opacity: 0.52;
+	}
+	77% {
+		opacity: 0.68;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.jade-bamboo {
 		animation: jade-bamboo-sway var(--wind-duration) ease-in-out var(--wind-phase) infinite;
@@ -152,8 +209,16 @@
 		animation-iteration-count: infinite;
 	}
 
-	.jade-scene[data-paused="true"] :is(.jade-bamboo, .jade-raindrop) {
+	.jade-lightning {
+		animation: jade-lightning-pulse 46s ease-in-out infinite;
+	}
+
+	.jade-scene[data-paused="true"] :is(.jade-bamboo, .jade-raindrop, .jade-lightning) {
 		animation-play-state: paused;
+	}
+
+	.jade-scene[data-paused="true"] .jade-lightning {
+		visibility: hidden;
 	}
 }
 

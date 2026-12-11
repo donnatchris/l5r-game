@@ -1,6 +1,6 @@
 # Créer un accueil animé avec React et CSS
 
-L’accueil de *Test of the Jade Champion* superpose un décor fixe, des bambous qui bougent au vent, deux plans de pluie et un titre qui apparaît au chargement.
+L’accueil de *Test of the Jade Champion* superpose un décor fixe, des bambous qui bougent au vent, deux plans de pluie, des éclairs et un titre qui apparaît au chargement.
 
 ## 1. Préparer les images
 
@@ -14,13 +14,15 @@ Dans React, j’ai placé le panorama et les bambous dans `.jade-scene`, derriè
 
 Dans le CSS, `transform-origin: 50% 98%` place le pivot près du pied des tiges. Les `@keyframes` décrivent les positions successives. `rotate()` fait pencher l’image et `skewX()` la déforme horizontalement. Les trois groupes ont des cycles de 10, 13 et 14 secondes. Leur délai négatif les fait démarrer à différents moments du cycle, comme si le vent avait déjà commencé à souffler. [Animation CSS](apps/web/src/pages/home.css#L50)
 
-## 4. Faire tomber la pluie
+## 4. Faire tomber la pluie et éclairer la scène
 
 Chaque goutte est un trait dessiné avec un dégradé CSS. React lui donne une position, une durée et un délai de départ. L’animation translate ces traits en diagonale, du haut vers le bas. Les traits du premier plan sont plus longs et plus rapides, ce qui donne une impression de profondeur. [Calcul des positions](apps/web/src/pages/home.tsx#L8) · [Pluie en CSS](apps/web/src/pages/home.css#L102)
 
+L’éclair est un polygone CSS associé à un halo bleuté. `mix-blend-mode: screen` éclaircit les bambous et la pluie sous ce halo. Une animation d’opacité déclenche trois lueurs isolées sur un cycle de 46 secondes. Chaque lueur monte rapidement, puis s’estompe. [Éclair et halo](apps/web/src/pages/home.css#L140)
+
 ## 5. Animer le titre et ajouter la pause
 
-Motion anime l’arrivée du titre et de son bloc. En 650 ms, le bloc remonte de 12 px et passe de 72 % à 100 % d’opacité. Le bouton **Pause animation** change l’état React `paused`, que CSS lit via `data-paused`. `animation-play-state: paused` fige les bambous et la pluie à leur position actuelle. Quand le système demande de réduire les animations, les bambous restent fixes, la pluie est masquée et le titre s’affiche directement. [Entrée du titre](apps/web/src/pages/home.tsx#L118) · [Pause CSS](apps/web/src/pages/home.css#L155)
+Motion anime l’arrivée du titre et de son bloc. En 650 ms, le bloc remonte de 12 px et passe de 72 % à 100 % d’opacité. Le bouton **Pause animation** change l’état React `paused`, que CSS lit via `data-paused`. `animation-play-state: paused` fige les bambous et la pluie à leur position actuelle et interrompt le cycle des éclairs. La lueur disparaît pendant la pause. Quand le système demande de réduire les animations, les bambous restent fixes, la pluie et les éclairs sont masqués et le titre s’affiche directement. [Entrée du titre](apps/web/src/pages/home.tsx#L119) · [Pause CSS](apps/web/src/pages/home.css#L216)
 
 ## 6. Relier la page au jeu et vérifier le rendu
 
