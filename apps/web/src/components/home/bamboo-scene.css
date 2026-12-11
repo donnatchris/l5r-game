@@ -1,0 +1,241 @@
+.jade-scene {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.jade-scene::after {
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(180deg, #07120ed9, transparent 22%, transparent 62%, #07120ee8),
+		linear-gradient(90deg, #091410db 0%, #0914109c 34%, #09141030 65%, transparent 88%);
+	content: "";
+}
+
+.jade-panorama {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 70% center;
+}
+
+.jade-bamboo {
+	position: absolute;
+	width: auto;
+	max-width: none;
+	transform-origin: 50% 98%;
+}
+
+.jade-bamboo-distant {
+	--wind-duration: 14s;
+	--wind-phase: -6s;
+	--wind-lean: -3deg;
+	--wind-return: 1.8deg;
+	right: 25%;
+	bottom: -10%;
+	height: 78%;
+	opacity: 0.6;
+}
+
+.jade-bamboo-right {
+	--wind-duration: 10s;
+	--wind-phase: -2s;
+	--wind-lean: -4deg;
+	--wind-return: 2deg;
+	right: -9%;
+	bottom: -16%;
+	height: 127%;
+}
+
+.jade-bamboo-left {
+	--wind-duration: 13s;
+	--wind-phase: -9s;
+	--wind-lean: 3.5deg;
+	--wind-return: -2deg;
+	left: -16%;
+	bottom: -23%;
+	height: 125%;
+	opacity: 0.78;
+}
+
+@keyframes jade-bamboo-sway {
+	0%,
+	100% {
+		transform: rotate(0) skewX(0);
+	}
+	34% {
+		transform: rotate(var(--wind-lean)) skewX(var(--wind-return));
+	}
+	67% {
+		transform: rotate(var(--wind-return)) skewX(0);
+	}
+}
+
+.jade-rain {
+	position: absolute;
+	inset: 0 -13svh 0 0;
+	display: none;
+	container-type: size;
+}
+
+.jade-raindrop {
+	position: absolute;
+	top: -4rem;
+	width: 1px;
+	height: 1.5rem;
+	background: linear-gradient(transparent, #cceada88 82%, #cceada14);
+}
+
+.jade-rain-near .jade-raindrop {
+	height: 2.5rem;
+	background: linear-gradient(transparent, #deefe4b3 85%, #deefe426);
+}
+
+.jade-rain .jade-raindrop:nth-child(3n) {
+	height: 1rem;
+	opacity: 0.65;
+}
+
+.jade-rain-near .jade-raindrop:nth-child(3n) {
+	height: 3.25rem;
+}
+
+@keyframes jade-rain-fall {
+	from {
+		transform: translate(0, 0) rotate(7deg);
+	}
+	to {
+		transform: translate(-13cqh, calc(100cqh + 4rem)) rotate(7deg);
+	}
+}
+
+.jade-lightning {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	background: radial-gradient(ellipse at 68% 17%, #b1d5ff78, #9fbfe135 31%, transparent 68%);
+	mix-blend-mode: screen;
+}
+
+.jade-lightning::before {
+	position: absolute;
+	top: -1%;
+	left: 65%;
+	width: clamp(2.5rem, 4vw, 4.5rem);
+	height: clamp(7rem, 24svh, 15rem);
+	background: linear-gradient(180deg, #cedffa25, #eff9ff 38%, #b5d8fac2 61%, #a9caf52a 91%);
+	clip-path: polygon(
+		25% 0%,
+		29% 0%,
+		51% 17%,
+		34% 30%,
+		64% 42%,
+		52% 56%,
+		89% 72%,
+		73% 80%,
+		90% 100%,
+		68% 81%,
+		80% 73%,
+		46% 57%,
+		55% 44%,
+		25% 31%,
+		43% 17%
+	);
+	content: "";
+}
+
+@keyframes jade-lightning-pulse {
+	0%,
+	8.5%,
+	11.5%,
+	39.5%,
+	42.5%,
+	76.5%,
+	79.5%,
+	100% {
+		opacity: 0;
+	}
+	9% {
+		opacity: 0.77;
+	}
+	40% {
+		opacity: 0.52;
+	}
+	77% {
+		opacity: 0.68;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.jade-bamboo {
+		animation: jade-bamboo-sway var(--wind-duration) ease-in-out var(--wind-phase) infinite;
+	}
+
+	.jade-rain {
+		display: block;
+	}
+
+	.jade-raindrop {
+		animation-name: jade-rain-fall;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+	}
+
+	.jade-lightning {
+		animation: jade-lightning-pulse 46s ease-in-out infinite;
+	}
+
+	.jade-scene[data-paused="true"] :is(.jade-bamboo, .jade-raindrop, .jade-lightning) {
+		animation-play-state: paused;
+	}
+
+	.jade-scene[data-paused="true"] .jade-lightning {
+		visibility: hidden;
+	}
+}
+
+@media (max-width: 700px) {
+	.jade-raindrop:nth-child(3n) {
+		display: none;
+	}
+
+	.jade-scene::after {
+		z-index: 3;
+		background: linear-gradient(
+			180deg,
+			#07120eed 0%,
+			#07120e38 24%,
+			#07120e28 32%,
+			#07120ec9 58%,
+			#07120ef0 92%
+		);
+	}
+
+	.jade-panorama {
+		object-position: center;
+	}
+	.jade-rain-near {
+		z-index: 1;
+	}
+	.jade-lightning {
+		z-index: 2;
+	}
+	.jade-bamboo-distant {
+		right: 12%;
+		height: 66%;
+	}
+	.jade-bamboo-right {
+		right: -38%;
+		bottom: -7%;
+		height: 98%;
+	}
+	.jade-bamboo-left {
+		left: -59%;
+		height: 104%;
+	}
+}

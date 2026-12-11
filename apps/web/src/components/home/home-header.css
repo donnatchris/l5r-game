@@ -1,0 +1,139 @@
+.jade-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	min-height: 6rem;
+	padding-block: 0.875rem;
+}
+
+.jade-header::after {
+	position: absolute;
+	inset-inline: var(--jade-gutter);
+	bottom: 0;
+	height: 1px;
+	background: linear-gradient(90deg, #f2e9d730, #f2e9d71c 70%, #f2e9d740);
+	content: "";
+}
+
+.jade-wordmark {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	font: 600 1rem var(--font-heading);
+	white-space: nowrap;
+}
+
+.jade-seal {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 1px solid var(--jade-bronze);
+	transform: rotate(45deg);
+}
+
+.jade-seal::before,
+.jade-seal::after {
+	grid-area: 1 / 1;
+	background: var(--jade-bronze);
+	content: "";
+}
+
+.jade-seal::before {
+	width: 1px;
+	height: 0.85rem;
+	transform: rotate(-45deg);
+}
+
+.jade-seal::after {
+	width: 0.62rem;
+	height: 0.4rem;
+	border-radius: 0 75%;
+	transform: translate(0.06rem, -0.07rem);
+}
+
+.jade-account {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: clamp(0.625rem, 2vw, 1.6rem);
+	min-width: 0;
+	font-size: 0.875rem;
+}
+
+.jade-account-link:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.28em;
+}
+
+.jade-account-outline {
+	padding-inline: 1rem;
+	border: 1px solid #f2e9d755;
+	border-radius: 0.25rem;
+	background: #10251c88;
+	cursor: pointer;
+}
+
+.jade-account-outline:hover {
+	border-color: var(--jade-ivory);
+	background: var(--jade-green);
+}
+
+.jade-account-outline:disabled {
+	cursor: wait;
+}
+
+.jade-player {
+	overflow: hidden;
+	max-width: 12rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.jade-account-error {
+	position: absolute;
+	z-index: 1;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	width: max-content;
+	max-width: 14rem;
+	padding: 0.6rem 0.8rem;
+	border: 1px solid #f2e9d755;
+	border-radius: 0.25rem;
+	background: var(--jade-ink);
+}
+
+@media (max-width: 700px) {
+	.jade-header {
+		min-height: 4.625rem;
+	}
+	.jade-wordmark {
+		gap: 0.5rem;
+		font-size: 0.75rem;
+	}
+	.jade-seal {
+		width: 1.1rem;
+		height: 1.1rem;
+	}
+	.jade-account {
+		font-size: 0.75rem;
+	}
+	.jade-account-outline {
+		padding-inline: 0.55rem;
+	}
+	.jade-player {
+		max-width: 7rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.jade-wordmark span:last-child {
+		display: none;
+	}
+}

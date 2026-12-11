@@ -1,0 +1,127 @@
+.jade-opening {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	min-height: 100svh;
+}
+
+.jade-hero {
+	display: grid;
+	align-items: center;
+	padding-block: 4.5rem 5rem;
+}
+
+.jade-title {
+	max-width: 10em;
+	margin-inline-start: -0.045em;
+	font: 400 clamp(4rem, 7.9vw, 7.75rem) / 0.98 var(--font-heading);
+	letter-spacing: -0.055em;
+	text-shadow: 0 3px 28px #08130fa3;
+}
+
+.jade-title span {
+	display: block;
+	margin-block-end: 0.32em;
+	margin-inline-start: 0.08em;
+	font-size: 0.34em;
+	letter-spacing: 0;
+}
+
+.jade-description {
+	max-width: 26rem;
+	margin-block-start: 1.5rem;
+	color: #e4e6d9;
+	font: 400 clamp(1.125rem, 1.7vw, 1.375rem) / 1.45 var(--font-accent);
+	text-shadow: 0 1px 12px #08130f;
+}
+
+.jade-demo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+	min-height: 3.5rem;
+	margin-block-start: 2rem;
+	padding-inline: 1.15rem;
+	border: 1px solid #f2e9d7;
+	border-radius: 0.25rem;
+	background: var(--jade-ivory);
+	color: var(--jade-ink);
+	font-size: 0.875rem;
+	font-weight: 650;
+}
+
+.jade-demo:hover {
+	border-color: #fff3d4;
+	background: #fff3d4;
+}
+
+.jade-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding-block-end: 1.25rem;
+}
+
+.jade-discover {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	font-size: 0.875rem;
+}
+
+.jade-discover:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.28em;
+}
+
+.jade-motion-control {
+	gap: 0.55rem;
+	padding-inline: 0.75rem;
+	border: 1px solid #f2e9d734;
+	border-radius: 0.25rem;
+	background: #0b1714cf;
+	color: var(--jade-ivory);
+	font-size: 0.75rem;
+	cursor: pointer;
+}
+
+.jade-motion-control:hover {
+	border-color: var(--jade-mist);
+	background: var(--jade-green);
+}
+
+.jade-opening :is(a, button):focus-visible {
+	outline: 2px solid var(--jade-ivory);
+	outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+	.jade-hero {
+		align-items: end;
+		padding-block: clamp(5rem, 21svh, 13rem) 2rem;
+	}
+
+	.jade-title {
+		font-size: clamp(3rem, 13.2vw, 5.3rem);
+	}
+	.jade-description {
+		max-width: 17rem;
+		margin-block-start: 1rem;
+	}
+	.jade-demo {
+		margin-block-start: 1.35rem;
+	}
+	.jade-footer {
+		padding-block-end: 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.jade-motion-control {
+		visibility: hidden;
+	}
+}
