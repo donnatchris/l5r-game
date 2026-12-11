@@ -1,13 +1,15 @@
 import { ArrowRight } from "lucide-react";
+import type { MouseEventHandler } from "react";
 import { Link } from "react-router-dom";
 import "./home-about.css";
 
 type HomeAboutProps = {
 	id: string;
 	demoPath: string;
+	onDemoClick: MouseEventHandler<HTMLAnchorElement>;
 };
 
-export default function HomeAbout({ id, demoPath }: HomeAboutProps) {
+export default function HomeAbout({ id, demoPath, onDemoClick }: HomeAboutProps) {
 	const titleId = `${id}-title`;
 
 	return (
@@ -36,7 +38,7 @@ export default function HomeAbout({ id, demoPath }: HomeAboutProps) {
 							We’re building a place to play L5R online against opponents from around the world. You can
 							explore the demo board today.
 						</p>
-						<Link className="jade-about-link" to={demoPath}>
+						<Link className="jade-about-link" to={demoPath} onClick={onDemoClick}>
 							Open the demo board <ArrowRight size={16} aria-hidden="true" />
 						</Link>
 					</div>

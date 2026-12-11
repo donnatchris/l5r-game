@@ -4,6 +4,7 @@ import AuthLayout from "./layouts/auth-layout";
 import RequireSession from "./layouts/require-session";
 import { loadAuthSettings } from "./lib/auth-client";
 import AuthPage from "./pages/auth";
+import DemoPage from "./pages/demo";
 import Home from "./pages/home";
 import GamePage from "./pages/game";
 
@@ -12,6 +13,7 @@ export const router = createBrowserRouter([
 		element: <AppLayout />,
 		children: [
 			{ path: "/", element: <Home /> },
+			{ path: "/demo", element: <DemoPage /> },
 			{
 				id: "auth",
 				element: <AuthLayout />,

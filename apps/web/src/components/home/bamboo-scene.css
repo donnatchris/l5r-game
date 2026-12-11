@@ -239,3 +239,118 @@
 		height: 104%;
 	}
 }
+
+:root:has(.jade-demo-entrance) {
+	overflow: hidden;
+}
+
+.jade-demo-entrance {
+	--jade-entrance-duration: 950ms;
+	--jade-entrance-easing: cubic-bezier(0.55, 0.02, 0.36, 1);
+	--jade-path-origin: 69% 72%;
+	--jade-camera-x: -11vw;
+	--jade-bamboo-travel: 32vw;
+	position: fixed;
+	z-index: 20;
+	inset: 0;
+	isolation: isolate;
+	overflow: hidden;
+	background: var(--jade-ink);
+	animation: jade-entrance-appear var(--jade-entrance-duration) both;
+}
+
+.jade-demo-entrance::after {
+	position: absolute;
+	inset: 0;
+	background: var(--jade-ink);
+	content: "";
+	animation: jade-entrance-fade var(--jade-entrance-duration) ease-in both;
+}
+
+.jade-demo-entrance .jade-scene::after {
+	animation: jade-entrance-lift-shade var(--jade-entrance-duration) ease-out both;
+}
+
+.jade-demo-entrance .jade-panorama {
+	transform-origin: var(--jade-path-origin);
+	animation: jade-entrance-advance var(--jade-entrance-duration) var(--jade-entrance-easing) both;
+}
+
+.jade-demo-entrance .jade-bamboo-distant {
+	transform-origin: var(--jade-path-origin);
+	animation: jade-entrance-advance var(--jade-entrance-duration) var(--jade-entrance-easing) both;
+}
+
+.jade-demo-entrance .jade-bamboo-left {
+	--jade-bamboo-offset: calc(-1 * var(--jade-bamboo-travel));
+	--jade-bamboo-lean: -12deg;
+}
+
+.jade-demo-entrance .jade-bamboo-right {
+	--jade-bamboo-offset: var(--jade-bamboo-travel);
+	--jade-bamboo-lean: 12deg;
+}
+
+.jade-demo-entrance :is(.jade-bamboo-left, .jade-bamboo-right) {
+	animation: jade-entrance-part var(--jade-entrance-duration) var(--jade-entrance-easing) both;
+}
+
+.jade-demo-entrance .jade-lightning {
+	visibility: hidden;
+}
+
+@keyframes jade-entrance-appear {
+	from {
+		opacity: 0;
+	}
+	16%,
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes jade-entrance-advance {
+	from {
+		transform: translate(0, 0) scale(1);
+	}
+	to {
+		transform: translate(var(--jade-camera-x), -12vh) scale(1.7);
+	}
+}
+
+@keyframes jade-entrance-part {
+	from {
+		transform: translateX(0) rotate(0) scale(1);
+	}
+	to {
+		transform: translateX(var(--jade-bamboo-offset)) rotate(var(--jade-bamboo-lean)) scale(1.23);
+	}
+}
+
+@keyframes jade-entrance-fade {
+	0%,
+	72% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes jade-entrance-lift-shade {
+	from {
+		opacity: 1;
+	}
+	55%,
+	to {
+		opacity: 0.25;
+	}
+}
+
+@media (max-width: 700px) {
+	.jade-demo-entrance {
+		--jade-path-origin: 34% 72%;
+		--jade-camera-x: 10vw;
+		--jade-bamboo-travel: 47vw;
+	}
+}
