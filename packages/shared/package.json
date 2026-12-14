@@ -1,0 +1,11 @@
+{
+	"name": "@l5r/shared",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./types/card": "./src/types/card.types.ts",
+		"./types/faction": "./src/types/faction.types.ts",
+		"./types/zone": "./src/types/zone.types.ts"
+	}
+}

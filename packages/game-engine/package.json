@@ -1,0 +1,20 @@
+{
+	"name": "@l5r/game-engine",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test",
+		"format": "prettier --write \"src/**/*.ts\" \"test/**/*.{ts,mjs}\""
+	},
+	"exports": {
+		"./card": "./src/card.ts",
+		"./zone": "./src/zone.ts"
+	},
+	"dependencies": {
+		"@l5r/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"prettier": "^3.10.2"
+	}
+}

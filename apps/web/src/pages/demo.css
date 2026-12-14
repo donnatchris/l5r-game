@@ -1,223 +1,290 @@
 .jade-demo-page {
-	--jade-table: #0b1714;
-	--jade-ink: #f5e9cf;
-	--jade-muted: #c1ceb9;
-	--jade-gold: #d7b971;
-	--jade-line: #5e7964;
-	min-height: 100dvh;
-	display: grid;
-	align-items: center;
-	background:
-		linear-gradient(180deg, #0b1714e8 0%, #0b1714a6 42%, #0b1714f5 100%),
-		url("/bamboo-grove/grove.webp") center / cover,
-		var(--jade-table);
-	color: var(--jade-ink);
-	padding: clamp(0.75rem, 1.5dvh, 1.5rem) clamp(1rem, 3vw, 2.5rem);
+  --jade-table: #0b1714;
+  --jade-ink: #f5e9cf;
+  --jade-muted: #c1ceb9;
+  --jade-gold: #d7b971;
+  --jade-line: #5e7964;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(180deg, #0b1714e8 0%, #0b1714a6 42%, #0b1714f5 100%),
+    url("/bamboo-grove/grove.webp") center / cover,
+    var(--jade-table);
+  color: var(--jade-ink);
+  padding: clamp(0.75rem, 1.5dvh, 1.5rem) clamp(1rem, 3vw, 2.5rem);
 }
 
 .jade-demo-table {
-	width: min(100%, 81rem);
-	margin-inline: auto;
+  width: min(100%, 81rem);
+  margin-inline: auto;
 }
 
 .jade-board-layout {
-	display: grid;
-	gap: clamp(0.65rem, 1.5dvh, 1.2rem);
+  --honor-size: 6.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--honor-size);
+  grid-template-areas:
+    "opponent-provinces opponent-provinces"
+    "opponent-home opponent-honor"
+    "play-area play-area"
+    "player-home player-honor"
+    "player-provinces player-provinces";
+  gap: clamp(0.65rem, 1.5dvh, 1.2rem);
+}
+
+.jade-board-honor {
+  align-self: center;
+  justify-self: center;
+}
+
+.jade-province-row[data-side="opponent"] {
+  grid-area: opponent-provinces;
+}
+
+.jade-board-honor[data-side="opponent"] {
+  grid-area: opponent-honor;
+}
+
+.jade-home-area[data-side="opponent"] {
+  grid-area: opponent-home;
+}
+
+.jade-board-layout > .jade-free-play:not(.jade-home-area) {
+  grid-area: play-area;
+}
+
+.jade-home-area[data-side="player"] {
+  grid-area: player-home;
+}
+
+.jade-board-honor[data-side="player"] {
+  grid-area: player-honor;
+}
+
+.jade-province-row[data-side="player"] {
+  grid-area: player-provinces;
+}
+
+@media (width < 40rem) {
+  .jade-board-layout {
+    --honor-size: 6.25rem;
+  }
+
+  .jade-board-honor {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 64rem) {
+  .jade-board-layout {
+    --honor-size: 8rem;
+    grid-template-columns: var(--honor-size) minmax(0, 1fr) var(--honor-size);
+    grid-template-areas:
+      ". opponent-provinces opponent-honor"
+      "opponent-home opponent-home opponent-home"
+      "play-area play-area play-area"
+      "player-home player-home player-home"
+      "player-honor player-provinces .";
+  }
 }
 
 .jade-province-row > h2 {
-	margin-bottom: 0.6rem;
-	color: var(--jade-muted);
-	font-family: var(--font-accent);
-	font-size: clamp(0.9rem, 1.35vw, 1.1rem);
-	line-height: 1.2;
-	text-align: center;
+  margin-bottom: 0.6rem;
+  color: var(--jade-muted);
+  font-family: var(--font-accent);
+  font-size: clamp(0.9rem, 1.35vw, 1.1rem);
+  line-height: 1.2;
+  text-align: center;
 }
 
 .jade-board {
-	display: grid;
-	grid-template-columns: minmax(0, 2fr) minmax(0, 4.2fr) minmax(0, 2fr);
-	gap: clamp(0.8rem, 2vw, 1.9rem);
-	padding-inline: clamp(0.2rem, 1.5vw, 1.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4.2fr) minmax(0, 2fr);
+  gap: clamp(0.8rem, 2vw, 1.9rem);
+  padding-inline: clamp(0.2rem, 1.5vw, 1.25rem);
 }
 
 .jade-board-pair,
 .jade-board-provinces {
-	display: grid;
-	gap: clamp(0.45rem, 0.85vw, 0.9rem);
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid;
+  gap: clamp(0.45rem, 0.85vw, 0.9rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .jade-board-provinces {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .jade-free-play {
-	--free-card-width: clamp(2.8rem, 5vw, 3.6rem);
-	--free-card-height: calc(var(--free-card-width) * 88 / 63);
-	position: relative;
-	isolation: isolate;
-	justify-self: center;
-	width: min(100%, 52rem);
-	min-block-size: clamp(5.5rem, 11dvh, 7.5rem);
-	border-radius: 0.45rem;
-	outline: 1px dashed #5e796480;
-	outline-offset: -1px;
+  --free-card-width: clamp(2.8rem, 5vw, 3.6rem);
+  --free-card-height: calc(var(--free-card-width) * 88 / 63);
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(100%, 52rem);
+  min-block-size: clamp(5.5rem, 11dvh, 7.5rem);
+  border-radius: 0.45rem;
+  outline: 1px dashed #5e796480;
+  outline-offset: -1px;
 }
 
 .jade-free-play.jade-home-area {
-	--free-card-width: clamp(3.4rem, 6vw, 5.25rem);
-	width: min(100%, 60rem);
-	min-block-size: clamp(8rem, 16dvh, 10.5rem);
-	background: #0a171459;
-	outline-style: solid;
+  --free-card-width: clamp(3.4rem, 6vw, 5.25rem);
+  width: min(100%, 60rem);
+  min-block-size: clamp(8rem, 16dvh, 10.5rem);
+  background: #0a171459;
+  outline-style: solid;
 }
 
 .jade-home-area > h2 {
-	position: absolute;
-	inset-block-start: 0.55rem;
-	inset-inline-start: 0.75rem;
-	color: #a9b5a7;
-	font-family: var(--font-accent);
-	font-size: clamp(0.78rem, 1.15vw, 0.93rem);
-	pointer-events: none;
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.75rem;
+  color: #a9b5a7;
+  font-family: var(--font-accent);
+  font-size: clamp(0.78rem, 1.15vw, 0.93rem);
+  pointer-events: none;
 }
 
 .jade-free-play[data-compatible="true"] {
-	outline-color: var(--jade-gold);
+  outline-color: var(--jade-gold);
 }
 
 .jade-free-play[data-over="true"] {
-	background: #6f6d3e2e;
+  background: #6f6d3e2e;
 }
 
 .jade-free-card {
-	position: absolute;
-	z-index: 2;
-	width: var(--free-card-width);
-	height: var(--free-card-height);
-	border-radius: 0.45rem;
+  position: absolute;
+  z-index: 2;
+  width: var(--free-card-width);
+  height: var(--free-card-height);
+  border-radius: 0.45rem;
 }
 
 .jade-free-card[data-selected="true"] {
-	outline: 2px solid var(--jade-gold);
-	outline-offset: 3px;
+  outline: 2px solid var(--jade-gold);
+  outline-offset: 3px;
 }
 
 .jade-free-card[data-dragged="true"] {
-	opacity: 0.3;
+  opacity: 0.3;
 }
 
 .jade-free-card-move {
-	position: absolute;
-	z-index: 2;
-	inset-inline-end: 0.2rem;
-	inset-block-start: 0.2rem;
-	min-height: 1.5rem;
-	padding-inline: 0.35rem;
-	border: 1px solid var(--jade-line);
-	border-radius: 0.3rem;
-	background: var(--jade-table);
-	color: var(--jade-ink);
-	font-size: 0.65rem;
-	cursor: pointer;
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0.2rem;
+  inset-block-start: 0.2rem;
+  min-height: 1.5rem;
+  padding-inline: 0.35rem;
+  border: 1px solid var(--jade-line);
+  border-radius: 0.3rem;
+  background: var(--jade-table);
+  color: var(--jade-ink);
+  font-size: 0.65rem;
+  cursor: pointer;
 }
 
 .jade-board-zone {
-	min-width: 0;
-	text-align: center;
+  min-width: 0;
+  text-align: center;
 }
 
 .jade-board-slot {
-	position: relative;
-	isolation: isolate;
-	display: grid;
-	place-items: center;
-	width: 100%;
-	max-width: clamp(5rem, 10.75dvh, 7.25rem);
-	aspect-ratio: 63 / 88;
-	margin-inline: auto;
-	border-radius: 0.45rem;
-	outline: 1px dashed var(--jade-line);
-	outline-offset: -1px;
-	background: #0a171459;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: clamp(5rem, 10.75dvh, 7.25rem);
+  aspect-ratio: 63 / 88;
+  margin-inline: auto;
+  border-radius: 0.45rem;
+  outline: 1px dashed var(--jade-line);
+  outline-offset: -1px;
+  background: #0a171459;
 }
 
 .jade-board-zone[data-stacked="true"] .jade-board-slot {
-	box-shadow: 0 0.16rem #21392f, 0 0.31rem #63735e, 0 0.45rem #152b23;
+  box-shadow:
+    0 0.16rem #21392f,
+    0 0.31rem #63735e,
+    0 0.45rem #152b23;
 }
 
 .jade-board-zone[data-compatible="true"] .jade-board-slot,
 .jade-board-zone[data-selected="true"] .jade-board-slot {
-	outline: 2px solid var(--jade-gold);
-	outline-offset: 3px;
+  outline: 2px solid var(--jade-gold);
+  outline-offset: 3px;
 }
 
 .jade-board-zone[data-over="true"] .jade-board-slot {
-	background: #6f6d3e80;
-	box-shadow: 0 0 1.4rem #d7b97152;
+  background: #6f6d3e80;
+  box-shadow: 0 0 1.4rem #d7b97152;
 }
 
 .jade-board-zone h3 {
-	margin-top: 0.65rem;
-	font-family: var(--font-accent);
-	font-size: clamp(0.72rem, 1.15vw, 0.9rem);
-	line-height: 1.2;
-	color: #a9b5a7;
+  margin-top: 0.65rem;
+  font-family: var(--font-accent);
+  font-size: clamp(0.72rem, 1.15vw, 0.9rem);
+  line-height: 1.2;
+  color: #a9b5a7;
 }
 
 .jade-board-zone p {
-	margin-top: 0.2rem;
-	font-size: 0.7rem;
-	color: #94a295;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  color: #94a295;
 }
 
 .jade-board-empty {
-	color: var(--jade-line);
-	pointer-events: none;
+  color: var(--jade-line);
+  pointer-events: none;
 }
 
 .jade-board-action,
 .jade-board-card {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	border-radius: inherit;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
 }
 
 .jade-board-card {
-	perspective: 44rem;
-	pointer-events: none;
+  perspective: 44rem;
+  pointer-events: none;
 }
 
 .jade-board-zone[data-drag-source="true"] .jade-board-card {
-	opacity: 0.24;
+  opacity: 0.24;
 }
 
 .jade-board-action {
-	z-index: 1;
-	cursor: pointer;
+  z-index: 1;
+  cursor: pointer;
 }
 
 .jade-board-action[data-draggable="true"] {
-	cursor: grab;
-	touch-action: none;
+  cursor: grab;
+  touch-action: none;
 }
 
 .jade-board-action[aria-haspopup="dialog"] {
-	cursor: zoom-in;
+  cursor: zoom-in;
 }
 
 .jade-board-move {
-	margin-top: 0.4rem;
-	min-height: 2rem;
-	padding: 0.2rem 0.4rem;
-	border: 1px solid var(--jade-line);
-	border-radius: 0.35rem;
-	color: var(--jade-ink);
-	font-size: 0.75rem;
-	cursor: pointer;
+  margin-top: 0.4rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--jade-line);
+  border-radius: 0.35rem;
+  color: var(--jade-ink);
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
 .jade-board-action:focus-visible,
@@ -225,140 +292,142 @@
 .jade-free-card-move:focus-visible,
 .jade-card-zoom button:focus-visible,
 .jade-board-zone:focus-visible {
-	outline: 2px solid var(--jade-ink);
-	outline-offset: 5px;
+  outline: 2px solid var(--jade-ink);
+  outline-offset: 5px;
 }
 
 .jade-card-face {
-	display: block;
-	position: relative;
-	width: 100%;
-	height: 100%;
-	border-radius: 0.45rem;
-	transform-style: preserve-3d;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.45rem;
+  transform-style: preserve-3d;
 }
 
 .jade-card-back,
 .jade-card-front {
-	position: absolute;
-	inset: 0;
-	display: grid;
-	place-content: center;
-	justify-items: center;
-	overflow: hidden;
-	border: 1px solid #bca877;
-	border-radius: inherit;
-	backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  border: 1px solid #bca877;
+  border-radius: inherit;
+  backface-visibility: hidden;
 }
 
 .jade-card-back {
-	border: 0;
-	background: #252824;
+  border: 0;
+  background: #252824;
 }
 
 .jade-card-front > span {
-	font-family: var(--font-accent);
-	font-size: clamp(0.65rem, 1.5vw, 1.1rem);
+  font-family: var(--font-accent);
+  font-size: clamp(0.65rem, 1.5vw, 1.1rem);
 }
 
 .jade-card-front {
-	align-content: end;
-	grid-template-columns: minmax(0, 1fr);
-	transform: rotateY(180deg);
-	background: #182b25;
-	color: #fff3d4;
+  align-content: end;
+  grid-template-columns: minmax(0, 1fr);
+  transform: rotateY(180deg);
+  background: #182b25;
+  color: #fff3d4;
 }
 
 .jade-card-face img {
-	position: absolute;
-	inset: 0;
-	height: 100%;
-	width: 100%;
-	object-fit: cover;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
 }
 
 .jade-card-front > span {
-	position: relative;
-	width: 100%;
-	padding: 0.55rem 0.2rem 0.35rem;
-	background: linear-gradient(transparent, #07120ef0 74%);
-	text-align: center;
+  position: relative;
+  width: 100%;
+  padding: 0.55rem 0.2rem 0.35rem;
+  background: linear-gradient(transparent, #07120ef0 74%);
+  text-align: center;
 }
 
 .jade-card-face[data-reduced-motion="true"] .jade-card-front {
-	transform: none;
+  transform: none;
 }
 
-.jade-card-face[data-reduced-motion="true"][data-face-up="false"] .jade-card-front,
-.jade-card-face[data-reduced-motion="true"][data-face-up="true"] .jade-card-back {
-	visibility: hidden;
+.jade-card-face[data-reduced-motion="true"][data-face-up="false"]
+  .jade-card-front,
+.jade-card-face[data-reduced-motion="true"][data-face-up="true"]
+  .jade-card-back {
+  visibility: hidden;
 }
 
 .jade-drag-card {
-	width: 100%;
-	aspect-ratio: 63 / 88;
-	border-radius: 0.45rem;
-	box-shadow: 0 0.6rem 1.35rem #050c08aa;
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  border-radius: 0.45rem;
+  box-shadow: 0 0.6rem 1.35rem #050c08aa;
 }
 
 .jade-card-zoom {
-	width: min(36rem, calc(100vw - 2rem));
-	max-height: calc(100dvh - 2rem);
-	margin: auto;
-	overflow: auto;
-	border: 1px solid var(--jade-line);
-	border-radius: 0.65rem;
-	background: var(--jade-table);
-	color: var(--jade-ink);
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--jade-line);
+  border-radius: 0.65rem;
+  background: var(--jade-table);
+  color: var(--jade-ink);
 }
 
 .jade-card-zoom::backdrop {
-	background: #060f0de0;
+  background: #060f0de0;
 }
 
 .jade-card-zoom-content {
-	display: grid;
-	gap: 0.65rem;
-	padding: clamp(0.65rem, 3vw, 1rem);
+  display: grid;
+  gap: 0.65rem;
+  padding: clamp(0.65rem, 3vw, 1rem);
 }
 
 .jade-card-zoom header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .jade-card-zoom img {
-	display: block;
-	width: 100%;
-	height: auto;
-	max-height: min(73dvh, 45rem);
-	object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(73dvh, 45rem);
+  object-fit: contain;
 }
 
 .jade-card-zoom button {
-	min-height: 2.75rem;
-	padding-inline: 0.8rem;
-	border: 1px solid var(--jade-line);
-	border-radius: 0.35rem;
-	cursor: pointer;
+  min-height: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--jade-line);
+  border-radius: 0.35rem;
+  cursor: pointer;
 }
 
 @media (max-width: 720px) {
-	.jade-board {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.4rem 1rem;
-		max-width: 35rem;
-		margin-inline: auto;
-	}
+  .jade-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+    max-width: 35rem;
+    margin-inline: auto;
+  }
 
-	.jade-board-provinces {
-		grid-column: 1 / -1;
-		grid-row: 1;
-	}
+  .jade-board-provinces {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
 
-	.jade-province-row[data-side="opponent"] .jade-board-provinces {
-		grid-row: 2;
-	}
+  .jade-province-row[data-side="opponent"] .jade-board-provinces {
+    grid-row: 2;
+  }
 }

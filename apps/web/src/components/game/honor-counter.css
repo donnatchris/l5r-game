@@ -1,0 +1,201 @@
+.honor-counter {
+  --honor-ivory: #f5e9cf;
+  --honor-gold: #d7b971;
+  --honor-jade: #213a31;
+  --honor-shadow: #0b1714;
+  --honor-control-size: 2.5rem;
+  --honor-score-width: calc(
+    (var(--honor-size, 10rem) - 2 * var(--honor-control-size) - 2px) * 1.4
+  );
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  place-items: center;
+  justify-self: center;
+  width: var(--honor-size, 10rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--honor-gold);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 27%,
+    var(--honor-jade),
+    var(--honor-shadow) 75%
+  );
+  box-shadow:
+    inset 0 0 0 3px var(--honor-shadow),
+    inset 0 0 0 4px #d7b97165,
+    0 0.3rem 0.85rem #0006;
+  color: var(--honor-ivory);
+}
+
+.honor-counter-mon {
+  position: absolute;
+  z-index: -1;
+  inset: 5%;
+  display: block;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.honor-counter-neutral {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--honor-gold);
+  border-radius: 50%;
+}
+
+.honor-counter-neutral > span {
+  width: 55%;
+  aspect-ratio: 1;
+  background: var(--honor-gold);
+  clip-path: polygon(
+    50% 0,
+    100% 50%,
+    50% 100%,
+    0 50%,
+    50% 0,
+    50% 24%,
+    24% 50%,
+    50% 76%,
+    76% 50%,
+    50% 24%
+  );
+}
+
+.honor-counter-controls {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: var(--honor-control-size) minmax(0, 1fr) var(
+      --honor-control-size
+    );
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.honor-counter[data-read-only="true"] .honor-counter-controls {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 1.25rem;
+}
+
+.honor-counter-controls button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--honor-control-size);
+  height: var(--honor-control-size);
+  border-radius: 50%;
+  color: var(--honor-ivory);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.honor-counter-controls button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.3rem;
+  border: 1px solid #d7b9717a;
+  border-radius: inherit;
+  background: #0b171480;
+}
+
+.honor-counter-controls button:hover::before {
+  background: #213a31d9;
+}
+
+.honor-counter-controls button:focus-visible {
+  outline: 2px solid var(--honor-ivory);
+  outline-offset: 2px;
+}
+
+.honor-counter-score {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  font: 600 1.75rem / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-shadow:
+    0 1px 5px #000,
+    0 0 10px var(--honor-shadow);
+}
+
+.honor-counter-label {
+  grid-row: 3;
+  align-self: start;
+  margin-top: 0.25rem;
+  font: 400 0.8rem / 1.1 var(--font-accent);
+  text-shadow: 0 1px 5px #000;
+}
+
+@media (40rem <= width < 64rem) {
+  .honor-counter {
+    --honor-control-size: 2.125rem;
+  }
+}
+
+@media (width < 40rem) {
+  .honor-counter {
+    --honor-control-size: 1.625rem;
+    --honor-score-max: 0.9rem;
+    --honor-score-width: 1.85rem;
+    grid-template-columns: 0.875rem minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    gap: 0.25rem;
+    width: var(--honor-size, 6.25rem);
+    min-height: 2.25rem;
+    aspect-ratio: auto;
+    padding: 0.125rem 0.25rem;
+    border-color: #d7b9717a;
+    border-radius: 0.5rem;
+    background: var(--honor-jade);
+    box-shadow: none;
+  }
+
+  .honor-counter[data-read-only="true"] {
+    width: 3.75rem;
+  }
+
+  .honor-counter-mon {
+    position: static;
+    z-index: auto;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    opacity: 1;
+  }
+
+  .honor-counter-controls {
+    grid-area: 1 / 2;
+  }
+
+  .honor-counter[data-read-only="true"] .honor-counter-controls {
+    padding-inline: 0;
+  }
+
+  .honor-counter-controls button {
+    font-size: 0.875rem;
+  }
+
+  .honor-counter-controls button::before {
+    inset: 0.1875rem;
+  }
+
+  .honor-counter-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

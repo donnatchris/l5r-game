@@ -275,6 +275,9 @@ importers:
       '@fontsource/marcellus':
         specifier: ^5.3.0
         version: 5.3.0
+      '@l5r/game':
+        specifier: workspace:*
+        version: link:../../packages/game
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.3(vite@8.4.0(@types/node@24.13.4)(jiti@2.7.0))
@@ -353,6 +356,18 @@ importers:
         version: 8.4.0(@types/node@24.13.4)(jiti@2.7.0)
 
   packages/game: {}
+
+  packages/game-engine:
+    dependencies:
+      '@l5r/shared':
+        specifier: workspace:*
+        version: link:../shared
+    devDependencies:
+      prettier:
+        specifier: ^3.10.2
+        version: 3.10.2
+
+  packages/shared: {}
 
 packages:
 
@@ -3864,6 +3879,11 @@ packages:
   prelude-ls@1.2.1:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
+
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+    engines: {node: '>=14'}
+    hasBin: true
 
   prettier@3.9.6:
     resolution: {integrity: sha512-OpN0zzVdiaiAhxpuuj5efpIS4sY9j7bY6uR5mnj5yPzGkdkjNKSJeUThPb60Jw29QuAZgA4o+/iB49kFiaBX6g==}
@@ -7888,6 +7908,8 @@ snapshots:
   powershell-utils@0.2.1: {}
 
   prelude-ls@1.2.1: {}
+
+  prettier@3.10.2: {}
 
   prettier@3.9.6: {}
 

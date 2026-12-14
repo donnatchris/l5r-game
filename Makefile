@@ -37,6 +37,10 @@ format:
 	@printf "${YELLOW}Formatting the code...${RESET}\n"
 	@pnpm format
 
+test:
+	@printf "${YELLOW}Running the tests...${RESET}\n"
+	@pnpm test
+
 build:
 	@printf "${YELLOW}Building the project...${RESET}\n"
 	@pnpm build
@@ -49,4 +53,4 @@ shadd:
 	@printf "${YELLOW}Adding shadcn component ${COMP} in apps/web${RESET}\n"
 	@pnpm --filter web dlx shadcn@latest add ${COMP} -c apps/web
 
-.phony: db-local-start db-local-stop dev-local-run dev-local-stop build shadd 
+.PHONY: db-local-start db-local-stop dev-local-run dev-local-stop format test build shadd

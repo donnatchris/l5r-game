@@ -25,6 +25,28 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Catalogue Three Dynasties
+
+`three-dynasties.sqlite` contient les 502 cartes de l’édition [Three Dynasties](https://oracleofthevoid.com/browse/l5r/set/three-dynasties). `cards.data` conserve les fiches complètes d’Oracle, avec les autres impressions éventuelles, les rulings et le champ `play` quand la fiche le fournit. `printings.data` contient le JSON de l’impression Three Dynasties, indexée par `collector_number` et reliée à sa fiche par `cardid`.
+
+Oracle fournit notamment `cardid` comme entier, `printingid` comme chaîne, et `title`, `type`, `deck` et les statistiques imprimées comme tableaux. Les valeurs telles que `"3"` et `"*"` gardent leur type JSON d’origine. Les champs `image` et `imagehash` conservent les références Oracle aux visuels.
+
+```sql
+SELECT p.collector_number,
+       coalesce(p.data ->> '$.title[0]', c.data ->> '$.title[0]') AS title,
+       c.data ->> '$.type[0]' AS type,
+       p.data ->> '$.artimage' AS artimage
+FROM printings AS p
+JOIN cards AS c USING (cardid)
+ORDER BY p.collector_number;
+```
+
+Depuis la racine du dépôt, régénérer le fichier avec Python et SQLite 3.38 ou plus récent.
+
+```sh
+python3 apps/api/scripts/import_three_dynasties.py
+```
+
 ## Project setup
 
 ```bash

@@ -1,60 +1,60 @@
 .jade-about {
-	padding-block: clamp(3.75rem, 8vw, 8rem);
-	border-top: 1px solid var(--jade-bronze);
-	background: var(--jade-ivory);
-	color: var(--jade-ink);
+  padding-block: clamp(3.75rem, 8vw, 8rem);
+  border-top: 1px solid var(--jade-bronze);
+  background: var(--jade-ivory);
+  color: var(--jade-ink);
 }
 
 .jade-about-title {
-	margin-block-end: clamp(2rem, 5vw, 4.5rem);
-	font: 400 clamp(2.35rem, 5.3vw, 5rem) / 1.04 var(--font-heading);
-	letter-spacing: -0.045em;
-	text-wrap: balance;
+  margin-block-end: clamp(2rem, 5vw, 4.5rem);
+  font: 400 clamp(2.35rem, 5.3vw, 5rem) / 1.04 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .jade-about-points {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: clamp(1.5rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
 }
 
 .jade-about-points > div {
-	padding-block-start: 1.15rem;
-	border-top: 1px solid var(--jade-bronze);
+  padding-block-start: 1.15rem;
+  border-top: 1px solid var(--jade-bronze);
 }
 
 .jade-about-points h3 {
-	margin-block-end: 0.7rem;
-	font: 400 clamp(1.45rem, 2.2vw, 2rem) / 1.2 var(--font-accent);
+  margin-block-end: 0.7rem;
+  font: 400 clamp(1.45rem, 2.2vw, 2rem) / 1.2 var(--font-accent);
 }
 
 .jade-about-points p {
-	max-width: 37ch;
-	color: #35443c;
-	font-size: 1rem;
-	line-height: 1.65;
+  max-width: 37ch;
+  color: #35443c;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .jade-about-link {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.55rem;
-	min-height: 2.75rem;
-	margin-block-start: 0.55rem;
-	color: var(--jade-green);
-	font-size: 0.875rem;
-	font-weight: 650;
-	text-decoration: underline;
-	text-underline-offset: 0.28em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  margin-block-start: 0.55rem;
+  color: var(--jade-green);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
 }
 
 .jade-about-link:focus-visible {
-	outline: 2px solid var(--jade-green);
-	outline-offset: 4px;
+  outline: 2px solid var(--jade-green);
+  outline-offset: 4px;
 }
 
 @media (max-width: 700px) {
-	.jade-about-points {
-		grid-template-columns: 1fr;
-	}
+  .jade-about-points {
+    grid-template-columns: 1fr;
+  }
 }

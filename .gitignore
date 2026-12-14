@@ -60,6 +60,7 @@ Thumbs.db
 *.sqlite
 *.sqlite3
 *.db
+!/apps/api/three-dynasties.sqlite
 
 # Prisma local dev DB
 prisma/dev.db

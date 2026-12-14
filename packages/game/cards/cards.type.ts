@@ -1,14 +1,6 @@
-export const factions = [
-	"Crab Clan",
-	"Crane Clan",
-	"Dragon Clan",
-	"Lion Clan",
-	"Phoenix Clan",
-	"Scorpion Clan",
-	"Unicorn Clan"
-] as const;
+import type { TFaction } from "../factions.ts";
 
-export type TFaction = (typeof factions)[number];
+export { factions, type TFaction } from "../factions.ts";
 
 export const cardTypes = [
 	"Starting Card",

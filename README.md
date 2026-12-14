@@ -59,7 +59,7 @@ Les boutons Google et Discord apparaissent quand le fournisseur est configuré. 
 
 **Vite + React** : `apps/web/src/main.tsx` monte l’application React dans la page HTML. L’accueil `/` et les formulaires d’authentification sont publics. Dans `apps/web/src/router.tsx`, les routes placées sous `RequireSession`, comme `/game/:gameId`, exigent une session. Les pages partagent `AppLayout`. Les composants sont dans `src/components/`, avec Tailwind CSS et des composants shadcn/Base UI. L’alias `@/` pointe vers `src/`. Vite sert le frontend avec rechargement à chaud et produit les fichiers statiques dans `apps/web/dist/` au build.
 
-`packages/game/cards/cards.type.ts` contient les types des cartes. `@l5r/game` n’est pas encore déclaré comme dépendance des applications. Son export pointe vers `src/index.ts`, absent actuellement. Le fichier `index.ts` à la racine du package est vide.
+`packages/game/cards/cards.type.ts` contient les types des cartes. Le package partagé `@l5r/game` exporte le registre des clans et factions, que le compteur d’honneur utilise sur `/demo`.
 
 ## Commandes utiles
 
