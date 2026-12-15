@@ -6,6 +6,11 @@ export type TDeckListEntry = {
   readonly edition: string;
 };
 
+export type TParsedDeckList = {
+  readonly format: string;
+  readonly entries: TDeckListEntry[];
+};
+
 export type TResolvedDeckListEntry = {
   readonly quantity: number;
   readonly card: TCardDefinition;

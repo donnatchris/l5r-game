@@ -1,15 +1,22 @@
+
 import type { TCardDefinition } from "@l5r/shared/types/card";
 import type {
   TDeckListEntry,
   TResolvedDeckListEntry,
   TDeckListValidation,
+  TParsedDeckList,
 } from "@l5r/shared/types/deck-list";
 import type { ICardCatalog } from "./card-catalog.interface";
 
 export class DeckList {
+  public readonly format: string;
   private readonly entries: TResolvedDeckListEntry[];
 
-  constructor(entries: TResolvedDeckListEntry[]) {
+  constructor(
+    format: string,
+    entries: TResolvedDeckListEntry[],
+  ) {
+    this.format = format;
     this.entries = entries.map(entry => ({ ...entry }));
   }
 
@@ -19,7 +26,7 @@ export class DeckList {
     text: string,
     catalog: ICardCatalog,
   ): Promise<DeckList> {
-    const entries = DeckList.parse(text);
+    const { format, entries } = DeckList.parse(text);
 
     const resolvedEntries = await Promise.all(
       entries.map(async entry => {
@@ -41,17 +48,39 @@ export class DeckList {
       }),
     );
 
-    return new DeckList(resolvedEntries);
+    return new DeckList(format, resolvedEntries);
   }
 
   // PARSING
 
-  public static parse(text: string): TDeckListEntry[] {
-    return text
+  public static parse(text: string): TParsedDeckList {
+    const lines = text
       .split(/\r?\n/)
       .map(line => line.trim())
-      .filter(line => line.length > 0)
-      .map(line => DeckList.parseLine(line));
+      .filter(line => line.length > 0);
+
+    const header = lines.shift();
+
+    if (!header) {
+      throw new Error("Empty deck list");
+    }
+
+    const match = header.match(/^Legality:\s*(.+)$/);
+
+    if (!match) {
+      throw new Error("Missing or invalid deck format");
+    }
+
+    const format = match[1]!.trim();
+
+    if (!format) {
+      throw new Error("Empty deck format");
+    }
+
+    return {
+      format,
+      entries: lines.map(line => DeckList.parseLine(line)),
+    };
   }
 
   private static parseLine(line: string): TDeckListEntry {
@@ -62,15 +91,21 @@ export class DeckList {
     }
 
     const quantity = Number(match[1]);
+    const cardName = match[2]!.trim();
+    const edition = match[3]!.trim();
 
     if (!Number.isSafeInteger(quantity) || quantity <= 0) {
       throw new Error(`Invalid card quantity: ${line}`);
     }
 
+    if (!cardName || !edition) {
+      throw new Error(`Invalid deck list entry: ${line}`);
+    }
+
     return {
       quantity,
-      cardName: match[2]!.trim(),
-      edition: match[3]!.trim(),
+      cardName,
+      edition,
     };
   }
 
