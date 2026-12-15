@@ -6,6 +6,8 @@
 	"exports": {
 		"./types/card": "./src/types/card.types.ts",
 		"./types/faction": "./src/types/faction.types.ts",
-		"./types/zone": "./src/types/zone.types.ts"
+		"./types/zone": "./src/types/zone.types.ts",
+		"./types/player": "./src/types/player.types.ts",
+		"./types/deck-list": "./src/types/deck-list.types.ts"
 	}
 }

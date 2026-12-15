@@ -33,7 +33,7 @@ export type TCardImageUrls = {
 export type TCardDefinition = {
   readonly id: string;
   readonly name: string;
-  readonly deckType?: TDeckType;
+  readonly deckType: TDeckType;
   readonly type: TCardType;
   readonly images: Readonly<TCardImageUrls>;
 };
@@ -45,4 +45,6 @@ export type TCardState = {
 	controllerId: string;
 	bowed: boolean;
 	faceUp: boolean;
+	dishonored: boolean;
+	attachedToCardId: string;
 }

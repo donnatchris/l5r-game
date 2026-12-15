@@ -47,6 +47,28 @@ Depuis la racine du dépôt, régénérer le fichier avec Python et SQLite 3.38 
 python3 apps/api/scripts/import_three_dynasties.py
 ```
 
+### Catalogue avec champs séparés
+
+[three-dynasties-normalized.sqlite](three-dynasties-normalized.sqlite) contient les mêmes 502 cartes et 502 impressions. `cards` expose les données des fiches Oracle et `printings` celles des impressions Three Dynasties. Les deux tables se rejoignent sur `cardid`. Les valeurs numériques usuelles sont stockées comme entiers. Les notations imprimées telles que `+1`, `-`, `*` et `2*` restent du texte. Un champ absent apparaît comme `NULL` dans les colonnes.
+
+```sql
+SELECT p.collector_number, p.title, c.type, c.deck, p.force, p.chi,
+       p.gold_cost AS printed_gold_cost, c.gold_cost AS oracle_gold_cost,
+       p.honor_requirement, p.personal_honor, p.focus_value,
+       p.gold_production, p.province_strength, p.starting_honor
+FROM printings AS p
+JOIN cards AS c USING (cardid)
+ORDER BY p.collector_number;
+```
+
+`card_fields` et `printing_fields` stockent chaque champ et chaque élément imbriqué, y compris les mots-clés, les effets de `play`, les autres impressions et l’historique. `parent_id` désigne le `node_id` du parent dans la même carte ou impression. `key` est le nom du champ dans un objet ou son indice dans une liste. `kind` conserve le type JSON d’origine, y compris pour les listes et objets vides. `value` contient la valeur scalaire d’origine.
+
+Pour régénérer cette base depuis le catalogue local, sans accès réseau, utiliser Python et SQLite 3.38 ou plus récent.
+
+```sh
+python3 apps/api/scripts/normalize_three_dynasties.py
+```
+
 ## Project setup
 
 ```bash
